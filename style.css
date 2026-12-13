@@ -17,12 +17,21 @@
     font-family: 'Poppins', sans-serif;
 }
 
+html {
+    height: 100%;
+    overflow: hidden;
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-dark);
     line-height: 1.45;
-    padding-bottom: 28px;
-    overflow-x: hidden;
+    padding-bottom: 0;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     font-size: 13.5px;
 }
 
@@ -31,6 +40,8 @@ body.modal-open {
     overflow: hidden;
     position: fixed;
     width: 100%;
+    height: 100vh;
+    height: 100dvh;
     left: 0;
     right: 0;
 }
@@ -79,7 +90,10 @@ body.compact-mode {
 header {
     background: linear-gradient(135deg, #0b132b, #172554, #1d4ed8);
     color: white;
-    padding: 14px 10px 26px;
+    padding: 10px 10px 12px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
     animation: fadeSlideDown 0.5s ease-out;
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.25);
 }
@@ -212,8 +226,32 @@ header h1 {
 .container {
     max-width: 680px;
     width: 100%;
-    margin: -16px auto 0;
-    padding: 0 8px;
+    flex: 1;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 12px 8px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.container::-webkit-scrollbar,
+.desktop-sidebar::-webkit-scrollbar,
+.desktop-main::-webkit-scrollbar,
+.table-scroll-wrap::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.container::-webkit-scrollbar-thumb,
+.desktop-sidebar::-webkit-scrollbar-thumb,
+.desktop-main::-webkit-scrollbar-thumb,
+.table-scroll-wrap::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
 }
 
 .live-banner {
@@ -424,10 +462,22 @@ select:focus {
 .excel-btn:hover { background: #0b5c30; }
 .action-btn:active, .excel-btn:active { transform: scale(0.95); }
 
+.table-scroll-wrap {
+    width: 100%;
+}
+
 .main-table {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
+}
+
+.main-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--card-bg);
+    z-index: 2;
+    box-shadow: inset 0 -2px 0 var(--border);
 }
 
 .main-table th {
@@ -1546,8 +1596,8 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
 /* Extra-small & Standard Phone Polishing */
 @media (max-width: 480px) {
-    header { padding: 12px 8px 24px; }
-    .app-logo-badge { width: 56px; height: 56px; border-radius: 14px; }
+    header { padding: 9px 8px 10px; }
+    .app-logo-badge { width: 52px; height: 52px; border-radius: 13px; }
     header h1 { font-size: 0.78rem; }
     .app-main-title { white-space: normal; font-size: 0.84rem; line-height: 1.2; }
     .app-hindi-sub { font-size: 0.68rem; padding: 2px 8px; }
@@ -1564,11 +1614,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 @media (min-width: 920px) {
     body {
         font-size: 14.5px;
-        padding-bottom: 36px;
+        padding-bottom: 0;
     }
 
     header {
-        padding: 18px 20px 32px;
+        padding: 12px 20px 14px;
     }
 
     .header-inner {
@@ -1619,20 +1669,54 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 
     .container {
         max-width: 1140px;
-        margin: -20px auto 0;
-        padding: 0 18px;
+        flex: 1;
+        min-height: 0;
+        margin: 0 auto;
+        padding: 14px 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
     }
 
     .dashboard-grid {
         display: grid;
         grid-template-columns: 380px minmax(0, 1fr);
         gap: 18px;
-        align-items: start;
+        align-items: stretch;
+        flex: 1;
+        min-height: 0;
+        height: 100%;
+        overflow: hidden;
     }
 
     .desktop-sidebar {
-        position: sticky;
-        top: 14px;
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 4px;
+        padding-bottom: 12px;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .desktop-main {
+        height: 100%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 4px;
+        padding-bottom: 18px;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .table-scroll-wrap {
+        max-height: calc(100vh - 300px);
+        max-height: calc(100dvh - 300px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior-y: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
     }
 
     .live-banner {

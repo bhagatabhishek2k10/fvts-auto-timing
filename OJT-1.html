@@ -54,9 +54,12 @@
                         <path d="M0 24 Q60 44 120 18 L120 0 L0 0 Z" fill="url(#fvtsSheen)" />
 
                         <!-- Glowing Route Curve -->
-                        <path d="M16 74 Q48 54 78 60 T106 34" fill="none" stroke="#38bdf8" stroke-width="2.6"
-                            stroke-linecap="round" stroke-dasharray="4 3" opacity="0.85" />
-                        <circle cx="16" cy="74" r="3.2" fill="#34d399" />
+                        <!-- Rich Gradient Background + Glossy Top Highlight -->
+                        <rect width="120" height="120" rx="24" fill="url(#fvtsBgGrad)" />
+                        <path d="M0 24 Q60 44 120 18 L120 0 L0 0 Z" fill="url(#fvtsSheen)" />
+
+                        <!-- Precision Golden Stopwatch (Top Left) -->
+                        <rect x="33" y="11" width="10" height="4.5" rx="2" fill="url(#fvtsGoldGrad)" />
 
                         <!-- Precision Golden Stopwatch (Top Left) -->
                         <rect x="33" y="11" width="10" height="4.5" rx="2" fill="url(#fvtsGoldGrad)" />
@@ -367,47 +370,49 @@
                         </div>
                     </div>
 
-                    <table class="main-table">
-                        <thead>
-                            <tr>
-                                <th>गाड़ी नं.</th>
-                                <th>समय / गाड़ी</th>
-                                <th>किराया</th>
-                                <th>स्थिति / बुकिंग</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbody"></tbody>
-                    </table>
+                    <div class="table-scroll-wrap">
+                        <table class="main-table">
+                            <thead>
+                                <tr>
+                                    <th>गाड़ी नं.</th>
+                                    <th>समय / गाड़ी</th>
+                                    <th>किराया</th>
+                                    <th>स्थिति / बुकिंग</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody"></tbody>
+                        </table>
+                    </div>
                 </div>
+
+                <div class="info-grid">
+                    <div class="info-box">
+                        <h3>उद्देश्य</h3>
+                        <ul>
+                            <li>सही समय की जानकारी</li>
+                            <li>आवागमन को सुगम बनाना</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h3>लाभ</h3>
+                        <ul>
+                            <li>इंतजार में कमी</li>
+                            <li>सीधा ड्राइवर से संपर्क</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <footer>
+                    <p>
+                        <strong>Made By:</strong> Abhishek Kr. &nbsp;|&nbsp;
+                        <strong>Trade:</strong> IT (1st Year) &nbsp;|&nbsp;
+                        <strong>Roll No -</strong> 11<br>
+                        <strong>Section - C, Unit - 3</strong>
+                    </p>
+                    <div class="slogan">"सही समय, सुरक्षित यात्रा"</div>
+                </footer>
             </main>
         </div>
-
-        <div class="info-grid">
-            <div class="info-box">
-                <h3>उद्देश्य</h3>
-                <ul>
-                    <li>सही समय की जानकारी</li>
-                    <li>आवागमन को सुगम बनाना</li>
-                </ul>
-            </div>
-            <div class="info-box">
-                <h3>लाभ</h3>
-                <ul>
-                    <li>इंतजार में कमी</li>
-                    <li>सीधा ड्राइवर से संपर्क</li>
-                </ul>
-            </div>
-        </div>
-
-        <footer>
-            <p>
-                <strong>Made By:</strong> Abhishek Kr. &nbsp;|&nbsp;
-                <strong>Trade:</strong> IT (1st Year) &nbsp;|&nbsp;
-                <strong>Roll No -</strong> 11<br>
-                <strong>Section - C, Unit - 3</strong>
-            </p>
-            <div class="slogan">"सही समय, सुरक्षित यात्रा"</div>
-        </footer>
 
     </div>
 
