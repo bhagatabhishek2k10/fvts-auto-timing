@@ -1,3 +1,4 @@
+/* ===== FORCE CALM NON-AI THEME AT BOTTOM OF style.css ===== */
 :root {
   --bg-page: #F5EFE6;
   --bg-card: #FCF9F4;
@@ -11,167 +12,40 @@
   --border-soft: #D8CFC2;
   --soft-blue: #E8F1F5;
   --soft-yellow: #F7E8B5;
-  --soft-red: #F6E2DC;
 }
 
-body {
-  background: var(--bg-page);
-  color: var(--ink);
-  box-shadow: none;
+html, body {
+  background: #F5EFE6 !important;
+  background-image: none !important;
+  color: #2A2623 !important;
 }
 
-header {
-  background: var(--bg-card);
-  color: var(--ink);
-  border-bottom: 3px solid var(--primary);
-  box-shadow: none;
+header, .header-inner, .header-auth-bar {
+  background: #FCF9F4 !important;
+  background-image: none !important;
+  border-bottom: 3px solid #C2593F !important;
+  box-shadow: none !important;
 }
 
-.app-main-title {
-  color: var(--primary);
-  text-shadow: none;
-}
-
-.app-hindi-sub {
-  background: var(--soft-yellow);
-  color: var(--ink);
-  border: 1px solid #DEC67A;
-  box-shadow: none;
-}
-
-.header-clock-strip {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-soft);
-  color: var(--ink);
-  box-shadow: none;
-}
-
-.live-clock-pill {
-  background: var(--bg-card);
-  color: var(--secondary);
-  border: 1px solid var(--secondary);
-  box-shadow: none;
-}
-
-.header-auth-bar {
-  background: var(--bg-card);
-  border-top: 1px solid var(--border-soft);
-}
-
-.user-avatar-chip {
-  background: var(--soft-blue);
-  color: var(--secondary-dark);
-  border: 1px solid #BDD2DB;
-}
-
-.driver-panel-card,
-.route-card,
-.table-card,
-.info-box,
-footer,
-.modal-card,
-.timing-section-box {
-  background: var(--bg-card);
-  color: var(--ink);
-  border: 1.5px solid var(--border-soft);
-  box-shadow: none;
-}
+.app-main-title { color: #C2593F !important; text-shadow: none !important; }
+.app-hindi-sub { background: #F7E8B5 !important; color: #2A2623 !important; }
 
 .live-banner {
-  background: var(--secondary);
-  color: var(--bg-card);
-  border: 1.5px solid var(--secondary-dark);
-  box-shadow: none;
+  background: #3B6E73 !important;
+  background-image: none !important;
+  color: #FCF9F4 !important;
+  box-shadow: none !important;
 }
 
-.live-banner .countdown-tag {
-  background: var(--soft-yellow);
-  color: var(--ink);
+.driver-panel-card, .route-card, .table-card, .info-box, footer, .modal-card {
+  background: #FCF9F4 !important;
+  background-image: none !important;
+  border: 1.5px solid #D8CFC2 !important;
+  box-shadow: none !important;
 }
 
-.pulse-dot {
-  background: var(--soft-yellow);
-  box-shadow: none;
-}
-
-.tab-btn,
-.driver-tab-btn,
-.auth-mode-tab,
-.ex-tab,
-.action-btn,
-.hdr-btn,
-.mini-btn.neutral,
-.zoom-btn-ex {
-  background: var(--bg-subtle);
-  color: var(--ink);
-  border: 1px solid var(--border-soft);
-  box-shadow: none;
-}
-
-.tab-btn.active,
-.driver-tab-btn.active,
-.auth-mode-tab.active,
-.ex-tab.active,
-.hdr-btn-login,
-.btn-send {
-  background: var(--primary);
-  color: var(--bg-card);
-  border-color: var(--primary-dark);
-  box-shadow: none;
-}
-
-.excel-btn {
-  background: var(--secondary);
-  color: var(--bg-card);
-  border: 1px solid var(--secondary-dark);
-  box-shadow: none;
-}
-
-.timing-btn-accent {
-  background: var(--soft-yellow);
-  color: var(--ink);
-  border: 1px solid #DEC67A;
-}
-
-.main-table th,
-.excel-sheet-table th {
-  background: var(--bg-subtle);
-  color: var(--ink);
-  border-bottom: 2px solid var(--primary);
-}
-
-.main-table td,
-.excel-sheet-table td {
-  border-color: var(--border-soft);
-  color: var(--ink);
-}
-
-.role-tag.driver {
-  background: var(--soft-yellow);
-  color: var(--ink);
-  border: 1px solid #DEC67A;
-}
-
-.role-tag.user {
-  background: var(--soft-blue);
-  color: var(--secondary-dark);
-  border: 1px solid #BDD2DB;
-}
-
-.slogan {
-  background: var(--soft-blue);
-  color: var(--secondary-dark);
-  border: 1px solid #BDD2DB;
-}
-
-.toast-alert {
-  background: var(--ink);
-  color: var(--bg-card);
-  border-left: 4px solid var(--primary);
-  box-shadow: none;
-}
-
-.toast-btn {
-  background: var(--primary);
-  color: var(--bg-card);
+.tab-btn.active, .driver-tab-btn.active, .btn-send, .hdr-btn-login {
+  background: #C2593F !important;
+  background-image: none !important;
+  color: #FCF9F4 !important;
 }
