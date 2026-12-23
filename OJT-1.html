@@ -5,19 +5,203 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FVTS | Fixed Vehicle Timing System (निश्चित वाहन समय प्रणाली)</title>
-    <!-- Browser Tab Favicon Logo -->
+    <!-- Browser Tab Favicon Logo (Unchanged as requested) -->
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232563eb'/%3E%3Cstop offset='100%25' stop-color='%230f172a'/%3E%3C/linearGradient%3E%3ClinearGradient id='au' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='26' fill='url(%23bg)'/%3E%3Ccircle cx='42' cy='42' r='19' fill='%23172554' stroke='url(%23au)' stroke-width='4.5'/%3E%3Cpath d='M42 30v12l8 5' stroke='%23fde047' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M84 22c-8 0-14 6-14 14 0 10 14 22 14 22s14-12 14-22c0-8-6-14-14-14z' fill='%23ef4444' stroke='%23fde047' stroke-width='2'/%3E%3Ccircle cx='84' cy='35' r='4.5' fill='%23ffffff'/%3E%3Crect x='22' y='62' width='76' height='22' rx='8' fill='url(%23au)'/%3E%3Ctext x='60' y='107' text-anchor='middle' fill='%23fde047' font-family='Arial,sans-serif' font-weight='900' font-size='22' letter-spacing='1.5'%3EFVTS%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <!-- ===== CALM NON-AI COLOR GRADING OVERRIDE ===== -->
+    <style>
+        :root {
+            --bg-page: #F5EFE6;
+            --bg-card: #FCF9F4;
+            --primary: #C2593F;
+            --primary-dark: #9E432C;
+            --secondary: #3B6E73;
+            --secondary-dark: #2B5256;
+            --ink: #2A2623;
+            --text-muted: #5C554E;
+            --border-soft: #D8CFC2;
+            --soft-blue: #E8F1F5;
+            --soft-yellow: #F7E8B5;
+            --soft-red: #F6E2DC;
+        }
+
+        body {
+            background: var(--bg-page) !important;
+            color: var(--ink) !important;
+        }
+
+        /* Header: Flat, Calm Terracotta Top Bar (No Neon Blue / Glow) */
+        header {
+            background: var(--bg-card) !important;
+            color: var(--ink) !important;
+            border-bottom: 3px solid var(--primary) !important;
+            box-shadow: none !important;
+        }
+
+        .app-main-title {
+            color: var(--primary) !important;
+            text-shadow: none !important;
+        }
+
+        .app-hindi-sub {
+            background: var(--soft-yellow) !important;
+            color: var(--ink) !important;
+            border: 1px solid #DEC67A !important;
+            box-shadow: none !important;
+        }
+
+        .header-clock-strip {
+            background: #EFE7DA !important;
+            border: 1px solid var(--border-soft) !important;
+            color: var(--ink) !important;
+            box-shadow: none !important;
+        }
+
+        .live-clock-pill {
+            background: var(--bg-card) !important;
+            color: var(--secondary) !important;
+            border: 1px solid var(--secondary) !important;
+            box-shadow: none !important;
+        }
+
+        .header-auth-bar {
+            background: var(--bg-card) !important;
+            border-top: 1px solid var(--border-soft) !important;
+        }
+
+        .user-avatar-chip {
+            background: var(--soft-blue) !important;
+            color: var(--secondary-dark) !important;
+            border: 1px solid #BDD2DB !important;
+        }
+
+        /* Cards & Containers */
+        .driver-panel-card,
+        .route-card,
+        .table-card,
+        .info-box,
+        footer,
+        .modal-card,
+        .timing-section-box {
+            background: var(--bg-card) !important;
+            color: var(--ink) !important;
+            border: 1.5px solid var(--border-soft) !important;
+            box-shadow: none !important;
+        }
+
+        /* Live Banner: Muted Slate Teal (No Bright Green/Blue Gradient) */
+        .live-banner {
+            background: var(--secondary) !important;
+            color: #FCF9F4 !important;
+            border: 1.5px solid var(--secondary-dark) !important;
+            box-shadow: none !important;
+        }
+
+        .live-banner .countdown-tag {
+            background: var(--soft-yellow) !important;
+            color: var(--ink) !important;
+        }
+
+        .pulse-dot {
+            background: #F7E8B5 !important;
+            box-shadow: none !important;
+        }
+
+        /* Tabs & Buttons */
+        .tab-btn,
+        .driver-tab-btn,
+        .auth-mode-tab,
+        .ex-tab,
+        .action-btn,
+        .hdr-btn,
+        .mini-btn.neutral,
+        .zoom-btn-ex {
+            background: #EFE7DA !important;
+            color: var(--ink) !important;
+            border: 1px solid var(--border-soft) !important;
+            box-shadow: none !important;
+        }
+
+        .tab-btn.active,
+        .driver-tab-btn.active,
+        .auth-mode-tab.active,
+        .ex-tab.active,
+        .hdr-btn-login,
+        .btn-send {
+            background: var(--primary) !important;
+            color: #FCF9F4 !important;
+            border-color: var(--primary-dark) !important;
+            box-shadow: none !important;
+        }
+
+        .excel-btn {
+            background: var(--secondary) !important;
+            color: #FCF9F4 !important;
+            border: 1px solid var(--secondary-dark) !important;
+            box-shadow: none !important;
+        }
+
+        .timing-btn-accent {
+            background: var(--soft-yellow) !important;
+            color: var(--ink) !important;
+            border: 1px solid #DEC67A !important;
+        }
+
+        /* Tables & Highlights */
+        .main-table th,
+        .excel-sheet-table th {
+            background: #EFE7DA !important;
+            color: var(--ink) !important;
+            border-bottom: 2px solid var(--primary) !important;
+        }
+
+        .main-table td,
+        .excel-sheet-table td {
+            border-color: var(--border-soft) !important;
+            color: var(--ink) !important;
+        }
+
+        .role-tag.driver {
+            background: var(--soft-yellow) !important;
+            color: var(--ink) !important;
+            border: 1px solid #DEC67A !important;
+        }
+
+        .role-tag.user {
+            background: var(--soft-blue) !important;
+            color: var(--secondary-dark) !important;
+            border: 1px solid #BDD2DB !important;
+        }
+
+        .slogan {
+            background: var(--soft-blue) !important;
+            color: var(--secondary-dark) !important;
+            border: 1px solid #BDD2DB !important;
+        }
+
+        .toast-alert {
+            background: var(--ink) !important;
+            color: #FCF9F4 !important;
+            border-left: 4px solid var(--primary) !important;
+            box-shadow: none !important;
+        }
+
+        .toast-btn {
+            background: var(--primary) !important;
+            color: #FCF9F4 !important;
+        }
+    </style>
 </head>
 
 <body>
 
     <header>
         <div class="header-inner">
-            <!-- Fixed Left-Aligned FVTS Logo + Centered Light-Blue Title & Hindi Subtitle -->
+            <!-- Fixed Left-Aligned FVTS Logo + Centered Title & Hindi Subtitle -->
             <div class="header-brand-row">
                 <div class="app-logo-badge" title="FVTS - Fixed Vehicle Timing System">
                     <img id="appLogoImg" src="logo.png" alt="FVTS Logo" style="display:none;"
@@ -52,14 +236,6 @@
                         <!-- Rich Gradient Background + Glossy Top Highlight -->
                         <rect width="120" height="120" rx="24" fill="url(#fvtsBgGrad)" />
                         <path d="M0 24 Q60 44 120 18 L120 0 L0 0 Z" fill="url(#fvtsSheen)" />
-
-                        <!-- Glowing Route Curve -->
-                        <!-- Rich Gradient Background + Glossy Top Highlight -->
-                        <rect width="120" height="120" rx="24" fill="url(#fvtsBgGrad)" />
-                        <path d="M0 24 Q60 44 120 18 L120 0 L0 0 Z" fill="url(#fvtsSheen)" />
-
-                        <!-- Precision Golden Stopwatch (Top Left) -->
-                        <rect x="33" y="11" width="10" height="4.5" rx="2" fill="url(#fvtsGoldGrad)" />
 
                         <!-- Precision Golden Stopwatch (Top Left) -->
                         <rect x="33" y="11" width="10" height="4.5" rx="2" fill="url(#fvtsGoldGrad)" />
@@ -503,7 +679,7 @@
                     <label>पासवर्ड (Password):</label>
                     <input type="password" id="loginPassword" required placeholder="पासवर्ड दर्ज करें">
                 </div>
-                <button type="submit" class="btn-send full-width-btn" style="background:var(--primary);">लॉगिन करें
+                <button type="submit" class="btn-send full-width-btn">लॉगिन करें
                     (Login)</button>
             </form>
 
