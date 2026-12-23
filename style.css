@@ -1786,3 +1786,87 @@ button:focus-visible, input:focus-visible, select:focus-visible {
         gap: 22px;
     }
 }
+/* ===== Calm Palette Override (Paste at the very end of original style.css) ===== */
+:root {
+  --bg-page: #F5EFE6;
+  --bg-card: #FCF9F4;
+  --bg-subtle: #EFE7DA;
+  --primary: #C2593F;
+  --primary-dark: #9E432C;
+  --secondary: #3B6E73;
+  --secondary-dark: #2B5256;
+  --ink: #2A2623;
+  --text-muted: #5C554E;
+  --border-soft: #D8CFC2;
+  --soft-blue: #E8F1F5;
+  --soft-yellow: #F7E8B5;
+}
+
+body,
+.container {
+  background: var(--bg-page) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+}
+
+header,
+.header-inner,
+.header-auth-bar,
+.driver-panel-card,
+.route-card,
+.table-card,
+.info-box,
+footer,
+.modal-card,
+.timing-section-box {
+  background: var(--bg-card) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border-color: var(--border-soft) !important;
+  box-shadow: none !important;
+}
+
+header {
+  border-bottom: 3px solid var(--primary) !important;
+}
+
+.app-main-title {
+  color: var(--primary) !important;
+  text-shadow: none !important;
+}
+
+.app-hindi-sub,
+.live-banner .countdown-tag,
+.timing-btn-accent,
+.role-tag.driver {
+  background: var(--soft-yellow) !important;
+  color: var(--ink) !important;
+}
+
+.live-banner,
+.excel-btn {
+  background: var(--secondary) !important;
+  background-image: none !important;
+  color: var(--bg-card) !important;
+  box-shadow: none !important;
+}
+
+.tab-btn.active,
+.driver-tab-btn.active,
+.auth-mode-tab.active,
+.ex-tab.active,
+.hdr-btn-login,
+.btn-send,
+.toast-btn {
+  background: var(--primary) !important;
+  background-image: none !important;
+  color: var(--bg-card) !important;
+  box-shadow: none !important;
+}
+
+.user-avatar-chip,
+.slogan,
+.role-tag.user {
+  background: var(--soft-blue) !important;
+  color: var(--secondary-dark) !important;
+}
