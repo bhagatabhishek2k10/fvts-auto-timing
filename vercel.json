@@ -1,5 +1,8 @@
 {
   "rewrites": [
-    { "source": "/", "destination": "/OJT-1.html" }
+    {
+      "source": "/",
+      "destination": "/OJT-1.html"
+    }
   ]
 }
