@@ -592,5 +592,8 @@ currentUser = readLS(STORAGE_KEYS.SESSION, null);
 applyAuthStateToUI();
 syncDriverWorkspace();
 handleRouteChange();
+syncFromCloud(true);
 setInterval(updateLiveClockAndCountdown, 1000);
 setInterval(() => renderTable(false, true), 30000);
+setInterval(() => syncFromCloud(true), 6000);
+window.addEventListener('focus', () => syncFromCloud(true));

@@ -110,11 +110,70 @@ function readLS(key, fallback) {
     }
 }
 
-/** Safely serialize JSON into localStorage. */
+/** Safely serialize JSON into localStorage and sync shared keys to cloud DB. */
+const CLOUD_SYNC_KEYS = [
+    STORAGE_KEYS.ACCOUNTS,
+    STORAGE_KEYS.TIMING_OVERRIDES,
+    STORAGE_KEYS.CUSTOM_ROUTES,
+    STORAGE_KEYS.CUSTOM_TRIPS,
+    STORAGE_KEYS.TRIP_STATUS,
+    STORAGE_KEYS.DRIVER_LIVE,
+    STORAGE_KEYS.RIDE_REQUESTS
+];
+let isSyncingFromCloud = false;
+
+function pushKeyToCloud(key, val) {
+    if (typeof fetch !== 'function' || location.protocol === 'file:') return;
+    fetch('/api/db', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, value: val })
+    }).catch(() => {});
+}
+
+async function syncFromCloud(shouldRender = true) {
+    if (typeof fetch !== 'function' || location.protocol === 'file:') return;
+    try {
+        const res = await fetch('/api/db', { cache: 'no-store' });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!json || !json.ok || !json.data) return;
+
+        let changed = false;
+        isSyncingFromCloud = true;
+        try {
+            Object.keys(json.data).forEach((key) => {
+                if (!CLOUD_SYNC_KEYS.includes(key)) return;
+                const incoming = JSON.stringify(json.data[key]);
+                if (localStorage.getItem(key) !== incoming) {
+                    localStorage.setItem(key, incoming);
+                    changed = true;
+                }
+            });
+        } finally {
+            isSyncingFromCloud = false;
+        }
+
+        if (changed && shouldRender) {
+            rebuildRoutesFromStorage();
+            applyAuthStateToUI();
+            if (currentUser && currentUser.role === 'driver') {
+                renderDriverRequests();
+                renderCustomTripsList();
+            }
+            if ($('myRidesModal').classList.contains('active')) renderMyRides();
+            renderTable(false, false);
+        }
+    } catch (err) {}
+}
+
 function writeLS(key, val) {
     try {
         localStorage.setItem(key, JSON.stringify(val));
     } catch (err) {}
+    if (!isSyncingFromCloud && CLOUD_SYNC_KEYS.includes(key)) {
+        pushKeyToCloud(key, val);
+    }
 }
 
 /** Return YYYY-MM-DD for the current local date (used to scope daily trip overrides). */
