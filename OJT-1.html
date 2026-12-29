@@ -184,8 +184,8 @@
                         <div class="req-filter-bar">
                             <span>यात्रियों द्वारा भेजे गए राइड अनुरोध:</span>
                             <select id="drvReqRouteFilter" onchange="renderDriverRequests()">
+                                <option value="all" selected>सभी रूट (All Routes)</option>
                                 <option value="mine">मेरा रूट (My Route)</option>
-                                <option value="all">सभी रूट (All Routes)</option>
                             </select>
                         </div>
                         <div id="driverRequestsList"></div>
@@ -594,6 +594,8 @@
                     <button type="submit" class="btn-send">बुकिंग व WhatsApp भेजें</button>
                 </div>
             </form>
+
+            <div class="booking-confirm-box" id="bookingConfirmBox"></div>
 
             <div class="wa-fallback" id="waFallback">
                 <div style="color: #166534; font-weight: 600;">अगर WhatsApp अपने आप नहीं खुला, नीचे टैप करें:</div>

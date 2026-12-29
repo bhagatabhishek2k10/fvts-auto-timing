@@ -139,6 +139,8 @@ function renderRideCard(req, viewerRole) {
             <div>📍 ${escapeHtml(req.routeLabel)} (${escapeHtml(req.dirLabel)})</div>
             ${req.pickup ? `<div style="color:#475569; font-size:0.68rem;">📌 पिकअप: ${escapeHtml(req.pickup)}</div>` : ''}
             ${req.driverName ? `<div style="color:#166534; font-size:0.68rem; font-weight:600; margin-top:2px;">🛺 ड्राइवर: ${escapeHtml(req.driverName)} (${escapeHtml(req.driverVehicleNo || '')})</div>` : ''}
+            ${req.status === 'accepted' ? `<div style="color:#15803d; font-size:0.68rem; font-weight:700; margin-top:3px;">🎉 आपकी राइड कन्फर्म हो गई है! समय पर पिकअप स्थान पर पहुँचें।</div>` : ''}
+            ${req.status === 'rejected' ? `<div style="color:#b91c1c; font-size:0.68rem; font-weight:600; margin-top:3px;">❌ ड्राइवर अभी उपलब्ध नहीं है। कृपया दूसरी गाड़ी चुनें।</div>` : ''}
         </div>`;
 }
 
@@ -348,9 +350,9 @@ function getTripStatusOverride(tripKey) {
 /* ================= USER MY RIDES MODAL ================= */
 
 function getMyRidesList() {
-    if (!currentUser) return [];
+    const myIds = new Set(readLS(STORAGE_KEYS.MY_BOOKING_IDS, []));
     return readLS(STORAGE_KEYS.RIDE_REQUESTS, [])
-        .filter(r => r.passengerId === currentUser.id || r.passengerPhone === currentUser.phone);
+        .filter(r => myIds.has(r.id) || (currentUser && (r.passengerId === currentUser.id || r.passengerPhone === currentUser.phone)));
 }
 
 function openMyRidesModal() {

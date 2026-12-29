@@ -469,8 +469,40 @@ function openModalByIndex(idx) {
         hintEl.style.display = 'block';
     }
 
+    lastSubmittedRequestId = null;
+    if ($('bookingConfirmBox')) $('bookingConfirmBox').style.display = 'none';
     $('waFallback').style.display = 'none';
     openModalElement('modal');
+}
+
+function updateBookingConfirmBox() {
+    const box = $('bookingConfirmBox');
+    if (!box || !lastSubmittedRequestId) return;
+    const req = readLS(STORAGE_KEYS.RIDE_REQUESTS, []).find(r => r.id === lastSubmittedRequestId);
+    if (!req) return;
+
+    box.className = `booking-confirm-box ${req.status === 'accepted' || req.status === 'completed' ? 'accepted' : (req.status === 'rejected' ? 'rejected' : '')}`;
+    box.style.display = 'block';
+
+    let title = '⏳ राइड अनुरोध भेजा गया — ड्राइवर की पुष्टि बाकी';
+    let detail = `<strong>${escapeHtml(req.routeLabel)}</strong> (${escapeHtml(req.timeStr)} • ${escapeHtml(req.fare)}) के लिए आपका अनुरोध ड्राइवर पैनल में पहुँच गया है।`;
+    if (req.status === 'accepted') {
+        title = '🎉 बुकिंग कन्फर्म हो गई! (Accepted)';
+        detail = `ड्राइवर <strong>${escapeHtml(req.driverName || 'Auto Driver')}</strong> (${escapeHtml(req.driverVehicleNo || '')}) ने आपकी राइड स्वीकार कर ली है।`;
+    } else if (req.status === 'rejected') {
+        title = '❌ राइड अस्वीकार की गई (Rejected)';
+        detail = `ड्राइवर अभी इस ट्रिप के लिए उपलब्ध नहीं है। कृपया समय सारणी से दूसरी गाड़ी चुनें।`;
+    } else if (req.status === 'completed') {
+        title = '🏁 यात्रा पूरी हुई (Completed)';
+        detail = `आपकी यह राइड सफलतापूर्वक पूरी हो चुकी है।`;
+    }
+
+    box.innerHTML = `
+        <div class="confirm-title">${title}</div>
+        <div>${detail}</div>
+        <div class="confirm-actions">
+            <button type="button" class="mini-btn accept" onclick="closeModal(); openMyRidesModal();">🎫 मेरी बुकिंग देखें</button>
+        </div>`;
 }
 
 function closeModal() {
@@ -513,9 +545,10 @@ $('reqForm').addEventListener('submit', function(e) {
     const targetPhone = $('targetDriverPhoneLabel').innerText || DEFAULT_ADMIN_PHONE;
 
     if (selectedTripObj) {
+        const reqId = `req-${Date.now()}`;
         const allReqs = readLS(STORAGE_KEYS.RIDE_REQUESTS, []);
         allReqs.push({
-            id: `req-${Date.now()}`,
+            id: reqId,
             routeKey: selectedTripObj.routeKey,
             routeLabel: selectedTripObj.routeLabel,
             dir: selectedTripObj.dir,
@@ -536,6 +569,13 @@ $('reqForm').addEventListener('submit', function(e) {
             createdAt: Date.now()
         });
         writeLS(STORAGE_KEYS.RIDE_REQUESTS, allReqs);
+
+        const myIds = readLS(STORAGE_KEYS.MY_BOOKING_IDS, []);
+        myIds.push(reqId);
+        writeLS(STORAGE_KEYS.MY_BOOKING_IDS, myIds);
+        lastSubmittedRequestId = reqId;
+        updateBookingConfirmBox();
+
         if (currentUser && currentUser.role === 'driver') renderDriverRequests();
         else applyAuthStateToUI();
     }

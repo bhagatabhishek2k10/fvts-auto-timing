@@ -104,8 +104,11 @@ function applyAuthStateToUI() {
     const driverPanel = $('driverPanelCard');
 
     if (!currentUser) {
+        const myCount = typeof getMyRidesList === 'function' ? getMyRidesList().length : 0;
         summaryEl.innerHTML = `<span class="user-avatar-chip">👤 अतिथि मोड (Guest)</span>`;
-        actionsEl.innerHTML = `<button type="button" class="hdr-btn hdr-btn-login" onclick="openAuthModal('login', 'user')">🔐 यात्री / ड्राइवर लॉगिन</button>`;
+        actionsEl.innerHTML = `
+            ${myCount > 0 ? `<button type="button" class="hdr-btn hdr-btn-rides" onclick="openMyRidesModal()">🎫 मेरी बुकिंग (${myCount})</button>` : ''}
+            <button type="button" class="hdr-btn hdr-btn-login" onclick="openAuthModal('login', 'user')">🔐 यात्री / ड्राइवर लॉगिन</button>`;
         driverPanel.classList.remove('active');
         return;
     }

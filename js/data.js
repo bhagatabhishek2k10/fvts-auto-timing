@@ -7,7 +7,8 @@ const STORAGE_KEYS = {
     CUSTOM_TRIPS: 'fvts_custom_trips_v1',
     TRIP_STATUS: 'fvts_trip_status_overrides_v1',
     DRIVER_LIVE: 'fvts_driver_live_status_v1',
-    RIDE_REQUESTS: 'fvts_ride_requests_v1'
+    RIDE_REQUESTS: 'fvts_ride_requests_v1',
+    MY_BOOKING_IDS: 'fvts_my_booking_ids_v1'
 };
 
 const DEFAULT_ADMIN_PHONE = '9334628849';
@@ -86,6 +87,7 @@ let authRole = 'user';
 let authMode = 'login';
 let currentUser = null;
 let toastHideTimer = null;
+let lastSubmittedRequestId = null;
 
 /** Shorthand element lookup by ID. */
 const $ = (id) => document.getElementById(id);
@@ -139,6 +141,10 @@ async function syncFromCloud(shouldRender = true) {
         const json = await res.json();
         if (!json || !json.ok || !json.data) return;
 
+        const prevReqs = readLS(STORAGE_KEYS.RIDE_REQUESTS, []);
+        const prevReqMap = {};
+        prevReqs.forEach(r => { prevReqMap[r.id] = r; });
+
         let changed = false;
         isSyncingFromCloud = true;
         try {
@@ -154,15 +160,39 @@ async function syncFromCloud(shouldRender = true) {
             isSyncingFromCloud = false;
         }
 
-        if (changed && shouldRender) {
-            rebuildRoutesFromStorage();
-            applyAuthStateToUI();
-            if (currentUser && currentUser.role === 'driver') {
-                renderDriverRequests();
-                renderCustomTripsList();
+        if (changed) {
+            const nextReqs = readLS(STORAGE_KEYS.RIDE_REQUESTS, []);
+            const myIds = new Set(readLS(STORAGE_KEYS.MY_BOOKING_IDS, []));
+            const isMyReq = (r) => myIds.has(r.id) || (currentUser && (r.passengerId === currentUser.id || r.passengerPhone === currentUser.phone));
+
+            nextReqs.forEach((r) => {
+                const prev = prevReqMap[r.id];
+                if (isMyReq(r) && prev && prev.status !== r.status) {
+                    if (r.status === 'accepted') {
+                        showExcelToast(`🎉 राइड कन्फर्म! ड्राइवर ${r.driverName || ''} (${r.driverVehicleNo || ''}) ने आपकी बुकिंग स्वीकार कर ली है।`);
+                    } else if (r.status === 'rejected') {
+                        showExcelToast(`❌ ड्राइवर ने आपका राइड अनुरोध (${r.timeStr}) अस्वीकार कर दिया है।`);
+                    } else if (r.status === 'completed') {
+                        showExcelToast(`🏁 आपकी यात्रा (${r.routeLabel}) पूरी चिह्नित की गई!`);
+                    }
+                } else if (currentUser && currentUser.role === 'driver' && !prev && r.status === 'pending') {
+                    showExcelToast(`📩 नया राइड अनुरोध: ${r.passengerName} (${r.routeLabel} - ${r.timeStr})`);
+                }
+            });
+
+            if (shouldRender) {
+                rebuildRoutesFromStorage();
+                applyAuthStateToUI();
+                if (currentUser && currentUser.role === 'driver') {
+                    renderDriverRequests();
+                    renderCustomTripsList();
+                }
+                if ($('myRidesModal').classList.contains('active')) renderMyRides();
+                if ($('modal').classList.contains('active') && typeof updateBookingConfirmBox === 'function') {
+                    updateBookingConfirmBox();
+                }
+                renderTable(false, false);
             }
-            if ($('myRidesModal').classList.contains('active')) renderMyRides();
-            renderTable(false, false);
         }
     } catch (err) {}
 }
